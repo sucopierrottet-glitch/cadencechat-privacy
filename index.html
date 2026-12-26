@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CadenceChat — Privacy, Security, Terms &amp; Support</title>
+  <style>
+    :root {
+      --blue: #0052cc;
+      --green: #00875a;
+      --text: #172b4d;
+      --muted: #5e6c84;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --border: #dfe1e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0052cc 0%, #00875a 100%);
+      color: #fff;
+      padding: 44px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 1.05rem; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+    nav a {
+      color: var(--blue);
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; color: var(--blue); font-size: 1.35rem; }
+    h3 { margin-bottom: 6px; font-size: 1.05rem; }
+    ul { padding-left: 20px; }
+    .badge {
+      display: inline-block;
+      background: #e3fcef;
+      color: #006644;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 16px;
+    }
+    code {
+      background: #ebecf0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CadenceChat — Direct WhatsApp for Jira &amp; JSM</h1>
+    <p>Bring-Your-Own Meta Cloud API integration built 100% natively on Atlassian Forge by SimpleApps</p>
+    <span class="badge">Zero SimpleApps External Servers · Direct to graph.facebook.com</span>
+  </header>
+
+  <nav>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#security">Security</a>
+    <a href="#terms">Terms of Use</a>
+    <a href="#support">Support &amp; Docs</a>
+  </nav>
+
+  <main>
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective date:</strong> December 26, 2026 &nbsp;|&nbsp; <strong>Vendor:</strong> SimpleApps</p>
+      <p>CadenceChat connects your Jira / Jira Service Management site directly to <strong>your own Meta WhatsApp Business Cloud API account</strong>. SimpleApps does <strong>not</strong> operate any external servers, proxy databases, or third-party relays (such as Twilio).</p>
+      <h3>Data Processed</h3>
+      <ul>
+        <li><strong>Atlassian user data:</strong> CadenceChat stores only the Atlassian <code>accountId</code> of agents who send outbound replies. It does not store Atlassian user names, email addresses, or avatars in Forge storage.</li>
+        <li><strong>WhatsApp customer data (Bring-Your-Own WABA):</strong> Customer WhatsApp phone numbers (E.164 digits), message content, template parameters, and Meta message delivery statuses (<code>wamid</code>, <code>sent</code>, <code>delivered</code>, <code>read</code>, <code>failed</code>) transit strictly between your Atlassian Forge app environment and Meta's Cloud API (<code>https://graph.facebook.com</code>) under your own Meta Business agreement.</li>
+        <li><strong>Data retention:</strong> Message history and activity audit logs stored inside Atlassian Forge KVS carry an automatic 90-day TTL. Webhook deduplication locks expire after 48 hours and message status lookup keys expire after 30 days.</li>
+        <li><strong>No resale or analytics:</strong> SimpleApps never sells, shares, or accesses your Jira or WhatsApp data.</li>
+      </ul>
+      <h3>Deletion &amp; Privacy Requests</h3>
+      <p>Project administrators can unlink WhatsApp threads and clear activity logs directly inside CadenceChat. Uninstalling the app removes its Forge storage tenant data per Atlassian's platform lifecycle. For inquiries, contact <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a>.</p>
+    </section>
+
+    <section id="security">
+      <h2>Security Architecture</h2>
+      <ul>
+        <li><strong>Native Atlassian Forge Runtime:</strong> All resolvers, UI Kit components, and webhook endpoints run on Atlassian Forge (<code>nodejs22.x</code>) inside Atlassian Cloud infrastructure.</li>
+        <li><strong>Minimal Egress:</strong> Outbound backend fetch is strictly limited to <code>https://graph.facebook.com</code>. No other external hosts are permitted in <code>manifest.yml</code>.</li>
+        <li><strong>Encrypted Secret Storage:</strong> Customer-supplied Meta <code>Access Token</code> and <code>App Secret</code> values are stored exclusively via Atlassian Forge encrypted secret storage (<code>kvs.setSecret</code>) and are never returned to the browser frontend.</li>
+        <li><strong>Webhook Authentication &amp; Integrity:</strong> Incoming Meta webhooks support cryptographic HMAC-SHA256 verification (<code>X-Hub-Signature-256</code>) using timing-safe comparison (<code>crypto.timingSafeEqual</code>), verify-token handshake validation, and atomic <code>FAIL_IF_EXISTS</code> deduplication locks on every <code>wamid</code>.</li>
+        <li><strong>Permission &amp; License Enforcement:</strong> Configuration and messaging actions verify Jira project permissions (<code>BROWSE_PROJECTS</code> / <code>CREATE_ISSUES</code>) and active Atlassian Marketplace licensing on the server side.</li>
+      </ul>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of Use (EULA)</h2>
+      <p>By installing or using <strong>CadenceChat - Direct WhatsApp for Jira &amp; JSM</strong>, you agree to the following terms:</p>
+      <ul>
+        <li><strong>BYO Meta Account Responsibility:</strong> You are responsible for maintaining your own Meta Business / WhatsApp Cloud API account, approved message templates, opt-in consent from your end customers, and compliance with Meta's WhatsApp Business Messaging Policy and 24-hour customer service window rules.</li>
+        <li><strong>Subscription &amp; Billing:</strong> Paid subscriptions are billed exclusively through Atlassian Marketplace ("Paid via Atlassian"). Teams of up to 10 users qualify for the free tier.</li>
+        <li><strong>Availability &amp; Liability:</strong> CadenceChat is provided "as is" subject to Atlassian Cloud and Meta Graph API availability. SimpleApps is not liable for indirect damages, Meta template rejections, or message delivery fees billed directly by Meta to your WABA.</li>
+        <li><strong>Updates:</strong> These terms may be updated periodically; continued use constitutes acceptance of updated terms.</li>
+      </ul>
+    </section>
+
+    <section id="support">
+      <h2>Support &amp; Quick Setup Guide</h2>
+      <p>Need help setting up CadenceChat or have a feature request? Email us at <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a> (typical response: 1–2 business days).</p>
+      <h3>Quick Setup Checklist</h3>
+      <ol>
+        <li>Open <strong>CadenceChat</strong> inside your Jira / JSM project sidebar (<strong>Setup &amp; Diagnostics</strong> tab).</li>
+        <li>Copy the generated <strong>Webhook Callback URL</strong> and <strong>Verify Token</strong>.</li>
+        <li>In <strong>Meta for Developers → WhatsApp → Configuration</strong>, paste the URL &amp; Verify Token, click <strong>Verify and save</strong>, and subscribe to the <code>messages</code> field.</li>
+        <li>Paste your <strong>Phone Number ID</strong>, <strong>WABA ID</strong>, <strong>Access Token</strong> (System User token recommended), and <strong>App Secret</strong> into CadenceChat, click <strong>Save Configuration</strong>, then click <strong>Test Connection</strong>.</li>
+        <li>Open any Jira / JSM issue and use the <strong>CadenceChat (WhatsApp)</strong> issue panel to reply with free text (inside 24h) or approved templates (outside 24h).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SimpleApps &middot; Support: <a href="mailto:simpleappspg@gmail.com">simpleappspg@gmail.com</a>
+  </footer>
+</body>
+</html>
